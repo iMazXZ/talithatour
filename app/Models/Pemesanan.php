@@ -14,4 +14,12 @@ class Pemesanan extends Model
     function perjalanan()  {
         return $this->belongsTo(Perjalanan::class, 'id_perjalanan');
     }
+
+    function alamat() {
+        return $this->hasOne(Alamat::class, 'id_pemesanan');
+    }
+
+    function keluarga() {
+        return $this->hasOne(Keluarga::class, 'id_pemesanan');
+    }
 }

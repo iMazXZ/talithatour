@@ -60,17 +60,24 @@ class PemesananController extends Controller
             'nomor_passport', 
             'masa_berlaku_passport', 
             'nomor_ktp', 
-            'alamat_rumah', 
             'nomor_hp', 
+            'pekerjaan', 
+            'jenis_kelamin', 
+            'agama', 
+            'dokumen_kelengkapan'
+        ]);
+
+        $data_alamat = $request->only([
+            'alamat_rumah', 
             'rt_rw', 
             'desa', 
             'kode_pos', 
             'kecamatan', 
             'kabupaten', 
             'provinsi', 
-            'pekerjaan', 
-            'jenis_kelamin', 
-            'agama', 
+        ]);
+
+        $data_keluarga = $request->only([
             'nama_bapak', 
             'nama_ibu', 
             'jenis_kelamin_bapak', 
@@ -86,7 +93,6 @@ class PemesananController extends Controller
             'tempat_lahir_pasangan', 
             'tanggal_lahir_pasangan', 
             'pekerjaan_pasangan', 
-            'dokumen_kelengkapan'
         ]);
 
         $perjalanan = Perjalanan::find($data['id_perjalanan']);
@@ -110,6 +116,8 @@ class PemesananController extends Controller
         $data['status_pembayaran'] = 'Belum bayar';
 
         $pemesanan = Pemesanan::create($data);
+        $pemesanan->alamat()->create($data_alamat);
+        $pemesanan->keluarga()->create($data_keluarga);
         return redirect("pemesanan/$pemesanan->id/detail");
     }
 
@@ -133,7 +141,8 @@ class PemesananController extends Controller
                     $pemesanan->nomor_urut = $no_urut_baru;
                 }
             } else{
-                $pemesanan->status_pembayaran='DP Ditolak - Silahkan Upload Ulang';
+                $alasan=$request->alasan;
+                $pemesanan->status_pembayaran='DP Ditolak - '.$alasan;
             }
         }
 
@@ -144,7 +153,8 @@ class PemesananController extends Controller
                     $pemesanan->nomor_urut = $no_urut_baru;
                 }
             } else{
-                $pemesanan->status_pembayaran='Pelunasan Ditolak - Silahkan Upload Ulang';
+                $alasan=$request->alasan;
+                $pemesanan->status_pembayaran='Pelunasan Ditolak - '.$alasan;
             }
         }
 

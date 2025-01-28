@@ -42,28 +42,28 @@
                 <input type="text" name="nomor_ktp" value="{{ $pemesanan->nomor_ktp }}" disabled class="form-control mb-2">
 
                 <label>Alamat Rumah</label>
-                <input type="text" name="alamat_rumah" value="{{ $pemesanan->alamat_rumah }}" disabled class="form-control mb-2">
+                <input type="text" name="alamat_rumah" value="{{ $pemesanan->alamat->alamat_rumah }}" disabled class="form-control mb-2">
 
                 <label>Nomor HP</label>
                 <input type="text" name="nomor_hp" value="{{ $pemesanan->nomor_hp }}" disabled class="form-control mb-2">
 
                 <label>RT/RW</label>
-                <input type="text" name="rt_rw" value="{{ $pemesanan->rt_rw }}" disabled class="form-control mb-2">
+                <input type="text" name="rt_rw" value="{{ $pemesanan->alamat->rt_rw }}" disabled class="form-control mb-2">
 
                 <label>Desa</label>
-                <input type="text" name="desa" value="{{ $pemesanan->desa }}" disabled class="form-control mb-2">
+                <input type="text" name="desa" value="{{ $pemesanan->alamat->desa }}" disabled class="form-control mb-2">
 
                 <label>Kode Pos</label>
-                <input type="text" name="kode_pos" value="{{ $pemesanan->kode_pos }}" disabled class="form-control mb-2">
+                <input type="text" name="kode_pos" value="{{ $pemesanan->alamat->kode_pos }}" disabled class="form-control mb-2">
 
                 <label>Kecamatan</label>
-                <input type="text" name="kecamatan" value="{{ $pemesanan->kecamatan }}" disabled class="form-control mb-2">
+                <input type="text" name="kecamatan" value="{{ $pemesanan->alamat->kecamatan }}" disabled class="form-control mb-2">
 
                 <label>Kabupaten</label>
-                <input type="text" name="kabupaten" value="{{ $pemesanan->kabupaten }}" disabled class="form-control mb-2">
+                <input type="text" name="kabupaten" value="{{ $pemesanan->alamat->kabupaten }}" disabled class="form-control mb-2">
 
                 <label>Provinsi</label>
-                <input type="text" name="provinsi" value="{{ $pemesanan->provinsi }}" disabled class="form-control mb-2">
+                <input type="text" name="provinsi" value="{{ $pemesanan->alamat->provinsi }}" disabled class="form-control mb-2">
 
                 <label>Pekerjaan</label>
                 <input type="text" name="pekerjaan" value="{{ $pemesanan->pekerjaan }}" disabled class="form-control mb-2">
@@ -81,49 +81,49 @@
                 <input type="text" name="agama" value="{{ $pemesanan->agama }}" disabled class="form-control mb-2">
 
                 <label>Nama Bapak</label>
-                <input type="text" name="nama_bapak" value="{{ $pemesanan->nama_bapak }}" disabled class="form-control mb-2">
+                <input type="text" name="nama_bapak" value="{{ $pemesanan->keluarga->nama_bapak }}" disabled class="form-control mb-2">
 
                 <label>Nama Ibu</label>
-                <input type="text" name="nama_ibu" value="{{ $pemesanan->nama_ibu }}" disabled class="form-control mb-2">
+                <input type="text" name="nama_ibu" value="{{ $pemesanan->keluarga->nama_ibu }}" disabled class="form-control mb-2">
 
                 <label>Jenis Kelamin Bapak</label>
-                <input type="text" name="jenis_kelamin_bapak" value="{{ $pemesanan->jenis_kelamin_bapak }}" disabled class="form-control mb-2">
+                <input type="text" name="jenis_kelamin_bapak" value="{{ $pemesanan->keluarga->jenis_kelamin_bapak }}" disabled class="form-control mb-2">
 
                 <label>Jenis Kelamin Ibu</label>
-                <input type="text" name="jenis_kelamin_ibu" value="{{ $pemesanan->jenis_kelamin_ibu }}" disabled class="form-control mb-2">
+                <input type="text" name="jenis_kelamin_ibu" value="{{ $pemesanan->keluarga->jenis_kelamin_ibu }}" disabled class="form-control mb-2">
 
                 <label>Tempat Lahir Bapak</label>
-                <input type="text" name="tempat_lahir_bapak" value="{{ $pemesanan->tempat_lahir_bapak }}" disabled class="form-control mb-2">
+                <input type="text" name="tempat_lahir_bapak" value="{{ $pemesanan->keluarga->tempat_lahir_bapak }}" disabled class="form-control mb-2">
 
                 <label>Tempat Lahir Ibu</label>
-                <input type="text" name="tempat_lahir_ibu" value="{{ $pemesanan->tempat_lahir_ibu }}" disabled class="form-control mb-2">
+                <input type="text" name="tempat_lahir_ibu" value="{{ $pemesanan->keluarga->tempat_lahir_ibu }}" disabled class="form-control mb-2">
 
                 <label>Tanggal Lahir Bapak</label>
-                <input type="date" name="tanggal_lahir_bapak" value="{{ $pemesanan->tanggal_lahir_bapak }}" disabled class="form-control mb-2">
+                <input type="date" name="tanggal_lahir_bapak" value="{{ $pemesanan->keluarga->tanggal_lahir_bapak }}" disabled class="form-control mb-2">
 
                 <label>Tanggal Lahir Ibu</label>
-                <input type="date" name="tanggal_lahir_ibu" value="{{ $pemesanan->tanggal_lahir_ibu }}" disabled class="form-control mb-2">
+                <input type="date" name="tanggal_lahir_ibu" value="{{ $pemesanan->keluarga->tanggal_lahir_ibu }}" disabled class="form-control mb-2">
 
                 <label>Pekerjaan Bapak</label>
-                <input type="text" name="pekerjaan_bapak" value="{{ $pemesanan->pekerjaan_bapak }}" disabled class="form-control mb-2">
+                <input type="text" name="pekerjaan_bapak" value="{{ $pemesanan->keluarga->pekerjaan_bapak }}" disabled class="form-control mb-2">
 
                 <label>Pekerjaan Ibu</label>
-                <input type="text" name="pekerjaan_ibu" value="{{ $pemesanan->pekerjaan_ibu }}" disabled class="form-control mb-2">
+                <input type="text" name="pekerjaan_ibu" value="{{ $pemesanan->keluarga->pekerjaan_ibu }}" disabled class="form-control mb-2">
 
                 <label>Nama Pasangan</label>
-                <input type="text" name="nama_pasangan" value="{{ $pemesanan->nama_pasangan }}" disabled class="form-control mb-2">
+                <input type="text" name="nama_pasangan" value="{{ $pemesanan->keluarga->nama_pasangan }}" disabled class="form-control mb-2">
 
                 <label>Jenis Kelamin Pasangan</label>
-                <input type="text" name="jenis_kelamin_pasangan" value="{{ $pemesanan->jenis_kelamin_pasangan }}" disabled class="form-control mb-2">
+                <input type="text" name="jenis_kelamin_pasangan" value="{{ $pemesanan->keluarga->jenis_kelamin_pasangan }}" disabled class="form-control mb-2">
 
                 <label>Tempat Lahir Pasangan</label>
-                <input type="text" name="tempat_lahir_pasangan" value="{{ $pemesanan->tempat_lahir_pasangan }}" disabled class="form-control mb-2">
+                <input type="text" name="tempat_lahir_pasangan" value="{{ $pemesanan->keluarga->tempat_lahir_pasangan }}" disabled class="form-control mb-2">
 
                 <label>Tanggal Lahir Pasangan</label>
-                <input type="date" name="tanggal_lahir_pasangan" value="{{ $pemesanan->tanggal_lahir_pasangan }}" disabled class="form-control mb-2">
+                <input type="date" name="tanggal_lahir_pasangan" value="{{ $pemesanan->keluarga->tanggal_lahir_pasangan }}" disabled class="form-control mb-2">
 
                 <label>Pekerjaan Pasangan</label>
-                <input type="text" name="pekerjaan_pasangan" value="{{ $pemesanan->pekerjaan_pasangan }}" disabled class="form-control mb-2">
+                <input type="text" name="pekerjaan_pasangan" value="{{ $pemesanan->keluarga->pekerjaan_pasangan }}" disabled class="form-control mb-2">
 
                 <label>Dokumen Kelengkapan Foto KTP, KK, Akte Kelahiran, Buku Nikah, Paspor (jika punya) (masukkan link google drive)</label>
                 <a href="{{ $pemesanan->dokumen_kelengkapan }}" target="_blank">{{ $pemesanan->dokumen_kelengkapan }}</a>
@@ -144,7 +144,7 @@
             @if(Auth::user()->level == 'konsumen')
                 <p class="mt-3">Untuk melakukan pembayaran, silahkan kirimkan ke nomor rekening diatas dan lakukan uploud bukti pembayaran</p>
             
-                @if ($pemesanan->status_pembayaran=='Belum Bayar' || $pemesanan->status_pembayaran=='Menunggu Pelunasan' || strpos( $pemesanan->status_pembayaran, 'Ditolak'))
+                @if ($pemesanan->status_pembayaran=='Belum bayar' || $pemesanan->status_pembayaran=='Menunggu Pelunasan' || strpos( $pemesanan->status_pembayaran, 'Ditolak'))
                 <form action="/pemesanan/{{ $pemesanan->id }}/pembayaran/submit" method="post" class="mt-2" enctype="multipart/form-data">
                     @csrf
                     <label for="">Uploud Bukti Pembayaran Disini</label>
@@ -174,25 +174,37 @@
                 <h5 class="mt-3">Bukti Pembayaran Uang Muka</h5>
                 <img src="{{ asset('upload/pembayaran/'.$pemesanan->bukti_dp)}}" class="img-fluid w-100 rounded" alt="Image">
                 @if(Auth::user()->level == 'admin')
-                <form action="/data-pemesanan/{{$pemesanan->id}}/status" method="post">
-                    @csrf
-                    <input type="hidden" name="jenis" value="dp">
-                    <button class="btn btn-success" name="terima">Terima</button>
-                    <button class="btn btn-danger" name="tolak">Tolak</button>
-                </form>
+
+                    @if($pemesanan->status_pembayaran == 'Proses Pembayaran Uang Muka')
+                    <form action="/data-pemesanan/{{$pemesanan->id}}/status" class="d-flex" method="post">
+                        @csrf
+                        <input type="hidden" name="jenis" value="dp">
+                        <button class="btn btn-success" name="terima">Terima</button>
+                        <div class="input-group ms-5">
+                            <input type="text" name="alasan" placeholder="Masukkan alasan penolakan" class="form-control">
+                            <button class="btn btn-danger" name="tolak">Tolak</button>
+                        </div>
+                    </form>
+                    @endif
+
                 @endif
             @endif
 
             @if ($pemesanan->bukti_pembayaran)
-                <h5>Bukti Pembayaran Pelunasan</h5>
+                <h5 class="mt-3">Bukti Pembayaran Pelunasan</h5>
                 <img src="{{ asset('upload/pembayaran/'.$pemesanan->bukti_pembayaran)}}" class="img-fluid w-100 rounded" alt="Image">
                 @if(Auth::user()->level == 'admin')
-                <form action="/data-pemesanan/{{$pemesanan->id}}/status" method="post">
-                    @csrf
-                    <input type="hidden" name="jenis" value="pelunasan">
-                    <button class="btn btn-success" name="terima">Terima</button>
-                    <button class="btn btn-danger" name="tolak">Tolak</button>
-                </form>
+                    @if($pemesanan->status_pembayaran == 'Proses Pembayaran Pelunasan')
+                    <form action="/data-pemesanan/{{$pemesanan->id}}/status" class="d-flex" method="post">
+                        @csrf
+                        <input type="hidden" name="jenis" value="pelunasan">
+                        <button class="btn btn-success" name="terima">Terima</button>
+                        <div class="input-group ms-5">
+                            <input type="text" name="alasan" placeholder="Masukkan alasan penolakan" class="form-control">
+                            <button class="btn btn-danger" name="tolak">Tolak</button>
+                        </div>
+                    </form>
+                    @endif
                 @endif
             @endif
         </div>
