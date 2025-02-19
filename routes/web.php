@@ -31,6 +31,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/perjalanan', [PerjalananController::class,'tampil']);
     Route::get('/perjalanan/tambah', [PerjalananController::class,'tambah']);
     Route::post('/perjalanan/submit', [PerjalananController::class,'submit']);
+    Route::get('/perjalanan/detail/{id}', [PerjalananController::class,'detail']);
+    Route::post('/perjalanan/rundown/{id}', [PerjalananController::class,'uploadRundown']);
+    Route::post('/perjalanan/update/{id}', [PerjalananController::class,'update']);
 
     Route::get('/pesan-paket/{id}', [PemesananController::class, 'pesanPaket']);
     Route::post('/pesan-paket/{id}/submit', [PemesananController::class, 'pesanPaketSubmit']);

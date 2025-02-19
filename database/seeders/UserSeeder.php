@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
 
         User::create([
             'nama' => 'Direktur',
-            'level' => 'diretur',
+            'level' => 'direktur',
             'email' => 'direktur@gmail.com',
             'password' => bcrypt(123)
         ]);

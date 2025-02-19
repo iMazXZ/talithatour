@@ -9,10 +9,15 @@
     <div class="row">
         <div class="col-md-5">
             <img src="{{ asset('upload/gambar/'.$paket->foto)}}" class="img-fluid w-100 rounded" alt="Image">
-            <div class="packages-price">Harga: {{ number_format($paket->harga, 0,'.', '.') }}</div>
+            <div class="packages-price">Harga: {{ number_format($pemesanan->perjalanan->harga, 0,'.', '.') }}</div>
             <h5 class="mb-0">{{ $paket->judul }}</h5>
-            <p class="mb-4">{{$paket->deskripsi}}</p>
-            <form>
+            <p>{{$paket->deskripsi}}</p>
+            @if ($pemesanan->perjalanan->rundown)
+            <p>
+                <a href="/upload/rundown/{{ $pemesanan->perjalanan->rundown }}" class="btn btn-success w-100" download="">Download Rundown</a>
+            </p>
+            @endif
+            <form class="mt-2">
                 @csrf
                 <label>Perjalanan yang dipilih</label>
                 <input type="text" name="id_perjalanan" value="{{ $pemesanan->perjalanan->tanggal_keberangkatan }} sampai {{ $pemesanan->perjalanan->tanggal_kepulangan }}" disabled class="form-control mb-2">
@@ -137,8 +142,8 @@
                 </div>
             </div>
             
-            <b>Total Uang Muka : Rp{{ number_format($pemesanan->perjalanan->paket->harga * 10/100, 0, '.', '.') }}</b>  <br>
-            <b>Total Biaya : Rp{{ number_format($pemesanan->perjalanan->paket->harga, 0, '.', '.') }}</b> <br>
+            <b>Total Uang Muka : Rp{{ number_format($pemesanan->perjalanan->harga * 10/100, 0, '.', '.') }}</b>  <br>
+            <b>Total Biaya : Rp{{ number_format($pemesanan->perjalanan->harga, 0, '.', '.') }}</b> <br>
             <b>NO Rekening. 9089880(bca)</b>
 
             @if(Auth::user()->level == 'konsumen')
@@ -148,7 +153,7 @@
                 <form action="/pemesanan/{{ $pemesanan->id }}/pembayaran/submit" method="post" class="mt-2" enctype="multipart/form-data">
                     @csrf
                     <label for="">Uploud Bukti Pembayaran Disini</label>
-                    <input type="file" name="bukti_pembayaran" class="form-control mb-2">
+                    <input type="file" name="bukti_pembayaran" class="form-control mb-2" required>
                     <label for="">Jenis Pembayaran</label>
                     <select name="jenis" class="form-control">
                         <option value="dp">Uang Muka</option>
@@ -171,7 +176,7 @@
             @endif
 
             @if ($pemesanan->bukti_dp)
-                <h5 class="mt-3">Bukti Pembayaran Uang Muka</h5>
+                <h5 class="mt-4">Bukti Pembayaran Uang Muka</h5>
                 <img src="{{ asset('upload/pembayaran/'.$pemesanan->bukti_dp)}}" class="img-fluid w-100 rounded" alt="Image">
                 @if(Auth::user()->level == 'admin')
 
@@ -179,10 +184,10 @@
                     <form action="/data-pemesanan/{{$pemesanan->id}}/status" class="d-flex" method="post">
                         @csrf
                         <input type="hidden" name="jenis" value="dp">
-                        <button class="btn btn-success" name="terima">Terima</button>
+                        <button class="btn btn-success mt-3" name="terima">Terima</button>
                         <div class="input-group ms-5">
-                            <input type="text" name="alasan" placeholder="Masukkan alasan penolakan" class="form-control">
-                            <button class="btn btn-danger" name="tolak">Tolak</button>
+                            <input type="text" name="alasan" placeholder="Masukkan alasan penolakan" class="form-control mt-3">
+                            <button class="btn btn-danger mt-3" name="tolak">Tolak</button>
                         </div>
                     </form>
                     @endif
@@ -191,17 +196,17 @@
             @endif
 
             @if ($pemesanan->bukti_pembayaran)
-                <h5 class="mt-3">Bukti Pembayaran Pelunasan</h5>
+                <h5 class="mt-4">Bukti Pembayaran Pelunasan</h5>
                 <img src="{{ asset('upload/pembayaran/'.$pemesanan->bukti_pembayaran)}}" class="img-fluid w-100 rounded" alt="Image">
                 @if(Auth::user()->level == 'admin')
                     @if($pemesanan->status_pembayaran == 'Proses Pembayaran Pelunasan')
                     <form action="/data-pemesanan/{{$pemesanan->id}}/status" class="d-flex" method="post">
                         @csrf
                         <input type="hidden" name="jenis" value="pelunasan">
-                        <button class="btn btn-success" name="terima">Terima</button>
+                        <button class="btn btn-success mt-3" name="terima">Terima</button>
                         <div class="input-group ms-5">
-                            <input type="text" name="alasan" placeholder="Masukkan alasan penolakan" class="form-control">
-                            <button class="btn btn-danger" name="tolak">Tolak</button>
+                            <input type="text" name="alasan" placeholder="Masukkan alasan penolakan" class="form-control mt-3">
+                            <button class="btn btn-danger mt-3" name="tolak">Tolak</button>
                         </div>
                     </form>
                     @endif

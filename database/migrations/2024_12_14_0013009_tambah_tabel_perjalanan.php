@@ -17,6 +17,7 @@ return new class extends Migration
             $table->date('tanggal_keberangkatan');
             $table->date('tanggal_kepulangan');
             $table->integer('kuota_jamaah');
+            $table->bigInteger('harga');
             $table->string('hotel_mekkah')->nullable();
             $table->string('hotel_madinah')->nullable();
 

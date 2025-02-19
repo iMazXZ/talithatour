@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('judul');
             $table->string('jenis');
             $table->text('deskripsi');
-            $table->integer('harga');
+            $table->bigInteger('harga');
             $table->string('penerbangan');
             $table->string('hotel');
             $table->integer('kuota');

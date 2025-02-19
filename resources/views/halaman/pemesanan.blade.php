@@ -25,7 +25,7 @@
           <td>
             {{$data->perjalanan->paket->judul}} <br>
             {{date('d/m/Y', strtotime($data->perjalanan->tanggal_keberangkatan))}}<br>
-            Rp{{ number_format($data->perjalanan->paket->harga, 0, '.', '.') }}
+            Rp{{ number_format($data->perjalanan->harga, 0, '.', '.') }}
           </td>
           <td>{{$data->nama_lengkap}}</td>
           <td>{{$data->nomor_urut}}</td>

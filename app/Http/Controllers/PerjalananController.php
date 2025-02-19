@@ -20,6 +20,8 @@ class PerjalananController extends Controller
 
     function submit(Request $request){
         $id_paket= $request->id_paket;
+        $paket = Paket::find($id_paket);
+
         $tanggal_keberangkatan= $request->tanggal_keberangkatan;
         $tanggal_kepulangan= $request->tanggal_kepulangan;
         $kuota_jamaah= $request->kuota_jamaah;
@@ -29,6 +31,7 @@ class PerjalananController extends Controller
 
         $perjalanan= new Perjalanan();
         $perjalanan->id_paket= $id_paket;
+        $perjalanan->harga= $paket->harga;
         $perjalanan->tanggal_keberangkatan= $tanggal_keberangkatan;
         $perjalanan->tanggal_kepulangan= $tanggal_kepulangan;
         $perjalanan->kuota_jamaah= $kuota_jamaah;
@@ -39,5 +42,46 @@ class PerjalananController extends Controller
         return redirect()->back()->with('sukses','perjalanan berhasil di tambahkan');
 
 
+    }
+
+    function detail($id)  {
+        $perjalanan = Perjalanan::find($id);
+        $paket = $perjalanan->paket;
+        $jamaah = $perjalanan->jamaah()->orderBy('nomor_urut','asc')->get();
+        return view('halaman.perjalanan_detail', compact('perjalanan','paket', 'jamaah'));
+    }
+
+    function update(Request $request, $id)  {
+        $perjalanan = Perjalanan::find($id);
+        $perjalanan->tanggal_keberangkatan = $request->tanggal_keberangkatan;
+        $perjalanan->tanggal_kepulangan = $request->tanggal_kepulangan;
+        $perjalanan->kuota_jamaah = $request->kuota_jamaah;
+        $perjalanan->hotel_mekkah = $request->hotel_mekkah;
+        $perjalanan->hotel_madinah = $request->hotel_madinah;
+        $perjalanan->update();
+        return redirect()->back();
+    }
+    
+    function uploadRundown(Request $request, $id)  {
+        $perjalanan = Perjalanan::find($id);
+        $rundown= $request->file('rundown');
+
+        if ($rundown){
+            if ($perjalanan->rundown) {
+                try {
+                    unlink('upload/rundown/'.$perjalanan->rundown);
+                } catch (\Throwable $th) {
+                    //throw $th;
+                }
+            }
+            $nama_rundown= time().'_perjalanan.'.$rundown->getClientOriginalExtension();
+            $folder= public_path("upload/rundown/");
+            $rundown->move($folder, $nama_rundown);
+
+            $perjalanan->rundown = $nama_rundown;
+            $perjalanan->update();
+        }
+
+        return redirect()->back();
     }
 }
