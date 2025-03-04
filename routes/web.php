@@ -45,6 +45,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/formulir', [FormulirController::class,'tampil']);
     Route::get('/laporan', [LaporanController::class,'tampil']);
+    Route::get('/laporan/cetak/{id}', [LaporanController::class,'cetak']);
 
     Route::get('/data-pemesanan', [PemesananController::class,'dataPemesanan']);
     Route::post('/data-pemesanan/{id}/status', [PemesananController::class,'dataPemesananStatus']);

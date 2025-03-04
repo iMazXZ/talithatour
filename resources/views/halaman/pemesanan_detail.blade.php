@@ -144,7 +144,7 @@
             
             <b>Total Uang Muka : Rp{{ number_format($pemesanan->perjalanan->harga * 10/100, 0, '.', '.') }}</b>  <br>
             <b>Total Biaya : Rp{{ number_format($pemesanan->perjalanan->harga, 0, '.', '.') }}</b> <br>
-            <b>NO Rekening. 9089880(bca)</b>
+            <b>NO Rekening. 1140010054198 an. M WIDODO (Bank Mandiri )</b>
 
             @if(Auth::user()->level == 'konsumen')
                 <p class="mt-3">Untuk melakukan pembayaran, silahkan kirimkan ke nomor rekening diatas dan lakukan uploud bukti pembayaran</p>

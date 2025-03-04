@@ -49,7 +49,7 @@
             <li class="sidebar-item">
               <a class="sidebar-link" href="/paket" aria-expanded="false">
                 <span>
-                  <i class="bi bi-airplane"></i>
+                  <i class="bi bi-box-fill"></i>
                 </span>
                 <span class="hide-menu">Paket Haji & Umroh</span>
               </a>
@@ -70,7 +70,15 @@
                 <span>
                   <i class="bi bi-envelope-paper"></i>
                 </span>
-                <span class="hide-menu">Pemesanan</span>
+                <span class="hide-menu">Daftar Pemesanan</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="/#data-paket" aria-expanded="false">
+                <span>
+                  <i class="bi bi-envelope-paper"></i>
+                </span>
+                <span class="hide-menu">Pesan Paket</span>
               </a>
             </li>
             @endif

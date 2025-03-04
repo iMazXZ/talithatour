@@ -11,9 +11,9 @@
   </div>
   <ul>
     <li>Nama Paket : {{ $paket->judul }}</li>
-    <li>kuota: {{$perjalanan->jamaah()->count()}}/{{ $perjalanan->kuota_jamaah }}</li>
-    <li>tanggal keberangkatan : {{ $perjalanan->tanggal_keberangkatan }}</li>
-    <li>tanggal kepulangan : {{ $perjalanan->tanggal_kepulangan }}</li>
+    <li>Kuota: {{$perjalanan->jamaah()->count()}}/{{ $perjalanan->kuota_jamaah }}</li>
+    <li>Tanggal Keberangkatan : {{ $perjalanan->tanggal_keberangkatan }}</li>
+    <li>Tanggal Kepulangan : {{ $perjalanan->tanggal_kepulangan }}</li>
     <li>Biaya Perorang : {{ $perjalanan->harga }}</li>
     @if ($perjalanan->rundown)
         <li>Rundown Perjalanan : <a href="{{ asset('upload/rundown/'.$perjalanan->rundown) }}" download="">Download</a> </li>
