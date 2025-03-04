@@ -84,4 +84,14 @@ class PerjalananController extends Controller
 
         return redirect()->back();
     }
+
+    function delete($id)  {
+        $perjalanan = Perjalanan::find($id);
+        if ($perjalanan->pemesanan()->count() < 1) {
+            $perjalanan->delete();
+        } else{
+            return redirect()->back()->with('error','Anda tidak dapat menghapus perjalanan karna sudah terdapat pemesanan');
+        }
+        return redirect('/perjalanan')->with('success', "Perjalanan berhasil dihapus");
+    }
 }

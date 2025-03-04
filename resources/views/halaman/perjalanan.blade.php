@@ -1,6 +1,13 @@
 @extends('halaman.layout')
 
 @section('konten')
+
+@if (session('success'))
+  <div class="alert alert-success">
+    {{ session('success') }}
+  </div>
+@endif
+
 <div class="title">
   <h3>Perjalanan Haji & Umroh</h3>
   <div>

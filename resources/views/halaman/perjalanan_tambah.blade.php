@@ -6,7 +6,7 @@
     <h3>Tambah Perjalanan Paket</h3>
 
     @if(session('sukses'))
-        <div class="text-success">
+        <div class="alert alert-success">
         {{ session('sukses') }}
         </div>
     @endif

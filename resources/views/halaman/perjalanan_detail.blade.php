@@ -1,6 +1,13 @@
 @extends('halaman.layout')
 
 @section('konten')
+
+@if (session('error'))
+  <div class="alert alert-danger">
+    {{ session('error') }}
+  </div>
+@endif
+
 <div class="title">
   <d class="d-flex">   
     <h3>Detail Perjalanan</h3>
@@ -12,9 +19,9 @@
   <ul>
     <li>Nama Paket : {{ $paket->judul }}</li>
     <li>Kuota: {{$perjalanan->jamaah()->count()}}/{{ $perjalanan->kuota_jamaah }}</li>
-    <li>Tanggal Keberangkatan : {{ $perjalanan->tanggal_keberangkatan }}</li>
+    <li>Tanggal Keberangkatan : {{ date('d/m/Y', strtotime($perjalanan->tanggal_keberangkatan)) }}</li>
     <li>Tanggal Kepulangan : {{ $perjalanan->tanggal_kepulangan }}</li>
-    <li>Biaya Perorang : {{ $perjalanan->harga }}</li>
+    <li>Biaya Perorang : Rp{{ number_format($perjalanan->harga,0,'.','.') }}</li>
     @if ($perjalanan->rundown)
         <li>Rundown Perjalanan : <a href="{{ asset('upload/rundown/'.$perjalanan->rundown) }}" download="">Download</a> </li>
     @endif
@@ -58,7 +65,10 @@
             <div class="card-body">
                 <h5>hapus perjalanan</h5>
                 <p>hati hati dalam menghapus perjalanan karna akan menghapus seluruh data pada perjalanan tersebut</p>
-                <button class="btn btn-danger">Hapus</button>
+                <form action="/perjalanan/delete/{{ $perjalanan->id }}" method="post" onsubmit="return confirm('Apakah anda yakin ingin menghapus perjalanan ini?')">
+                  @csrf
+                  <button class="btn btn-danger">Hapus</button>
+                </form>
             </div>
         </div>
     </div>
