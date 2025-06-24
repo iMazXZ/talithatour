@@ -8,6 +8,9 @@
   <link rel="shortcut icon" type="image/png" href="/admin/images/logos/logo.png" />
   <link rel="stylesheet" href="/admin/css/styles.min.css" />
   <link rel="stylesheet" href="/lib/bootstrap-icons/font/bootstrap-icons.css">
+
+  <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+  
 </head>
 
 <body>
@@ -101,6 +104,14 @@
                 <span class="hide-menu">Laporan</span>
               </a>
             </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="/laporan/arsip" aria-expanded="false">
+                <span>
+                  <i class="bi bi-folder2-open"></i>
+                </span>
+                <span class="hide-menu">Arsip Laporan</span>
+              </a>
+            </li>
             @endif
           </ul>
           
@@ -174,13 +185,17 @@
   <script src="/admin/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/admin/js/sidebarmenu.js"></script>
   <script src="/admin/js/app.min.js"></script>
-  <script src="/admin/libs/apexcharts/dist/apexcharts.min.js"></script>
   <script src="/admin/libs/simplebar/dist/simplebar.js"></script>
   <script src="/admin/js/dashboard.js"></script>
+  <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
 
   <script>
       tinymce.init({
         selector: '#mytextarea'
+      });
+
+      $(document).ready( function () {
+        $('#arsipLaporan').DataTable();
       });
     </script>
 </body>

@@ -140,7 +140,9 @@
             <td>Staff Administrasi</td>
         </tr>
         <tr style="height: 2cm;">
-            <td></td><td></td><td></td>
+            <td>{!! $qr_direktur !!}</td>
+            <td></td>
+            <td>{!! $qr_admin !!}</td>
         </tr>
         <tr>
             <td>H. Muhammad Widodo, S.Psi</td>

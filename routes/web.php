@@ -49,6 +49,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/formulir', [FormulirController::class,'tampil']);
     Route::get('/laporan', [LaporanController::class,'tampil']);
+    Route::get('/laporan/arsip', [LaporanController::class,'tampil_arsip']);
     Route::get('/laporan/cetak/{id}', [LaporanController::class,'cetak']);
     Route::post('/laporan/validasi/{id}', [LaporanController::class,'validasi']);
     Route::post('/laporan/kepulangan/{id}', [LaporanController::class,'kepulangan']);

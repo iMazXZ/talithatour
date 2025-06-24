@@ -7,6 +7,7 @@ use App\Models\Paket;
 use App\Models\Perjalanan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class LaporanController extends Controller
 {
@@ -18,12 +19,21 @@ class LaporanController extends Controller
     function cetak($id)  {
         $perjalanan = Perjalanan::find($id);
         $jamaah = $perjalanan->jamaah()->orderBy('nomor_urut','asc')->get();
-        return view('halaman.laporan_cetak', compact('perjalanan','jamaah'));
+
+        $qr_direktur = QrCode::size(100)->generate('Sudah Tervalidasi Oleh Direktur PT. Talitha Aldi Lestari pada '. $perjalanan->tgl_validasi);
+        $qr_admin = QrCode::size(100)->generate('Sudah Tervalidasi Oleh Admin PT. Talitha Aldi Lestari pada '. $perjalanan->tgl_validasi_admin);
+
+        return view('halaman.laporan_cetak', compact('perjalanan','jamaah', 'qr_direktur', 'qr_admin'));
     }
 
-    function validasi($id) {
+    function validasi(Request $request, $id) {
+        $jenis=$request->jenis;
         $perjalanan = Perjalanan::find($id);
-        $perjalanan->tgl_validasi=Carbon::now();
+        if ($jenis=='admin') {  
+            $perjalanan->tgl_validasi_admin=Carbon::now();
+        }else { 
+            $perjalanan->tgl_validasi=Carbon::now();
+        }
         $perjalanan->update();
         return redirect()->back();
     }
@@ -36,5 +46,10 @@ class LaporanController extends Controller
         $kepulangan->keterangan = $request->keterangan;
         $kepulangan->save();
         return redirect()->back();
+    }
+
+    function tampil_arsip()  {
+        $perjalanan= Perjalanan::whereNotNull('tgl_validasi')->orderBy('tanggal_keberangkatan','DESC')->get();
+        return view ('halaman.laporan_arsip', compact('perjalanan'));
     }
 }

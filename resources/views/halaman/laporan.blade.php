@@ -38,21 +38,30 @@
         @endif
       </td>
       <td>
+        @if ($data->tgl_validasi_admin)
+          <div>admin: {{ date('d/m/Y H:m', strtotime($data->tgl_validasi_admin)) }}</div>
+        @endif
         @if ($data->tgl_validasi)
-          <span>{{ date('d/m/Y H:m', strtotime($data->tgl_validasi)) }}</span>
-        @else
-          @if (Auth::user()->level=='direktur')
+          <div>direktur: {{ date('d/m/Y H:m', strtotime($data->tgl_validasi)) }}</div>
+        @endif
+
+        @if (Auth::user()->level=='admin' && empty($data->tgl_validasi_admin))
+          <form action="/laporan/validasi/{{ $data->id }}" method="post">
+            @csrf
+            <input type="hidden" name="jenis" value="admin">
+            <button class="btn btn-success">Validasi Admin</button>
+          </form>
+        @elseif ($data->tgl_validasi_admin && Auth::user()->level=='direktur' && empty($data->tgl_validasi))
           <form action="/laporan/validasi/{{ $data->id }}" method="post">
             @csrf
             <button class="btn btn-success">Validasi</button>
           </form>
-          @else
+        @else
           Belum di validasi
-          @endif
         @endif
       </td>
       <td>
-        @if ($data->tgl_validasi || Auth::user()->level=='direktur')
+        @if (Auth::user()->level=='admin' || ($data->tgl_validasi_admin && Auth::user()->level=='direktur'))
           <a href="/laporan/cetak/{{$data->id}}" class="btn btn-sm btn-warning mb-2">
             <i class="bi bi-printer me-2"></i>
             Cetak Laporan
