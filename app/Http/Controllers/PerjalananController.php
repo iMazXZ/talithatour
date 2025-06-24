@@ -9,13 +9,13 @@ use Illuminate\Http\Request;
 class PerjalananController extends Controller
 {
     function tampil()  {
-        $perjalanan= Perjalanan::orderBy('id','DESC')->get();
+        $perjalanan= Perjalanan::orderBy ('id','DESC')->get();
         return view('halaman.perjalanan', compact('perjalanan'));
     }
 
     function tambah(){
         $paket = Paket::get();
-        return view('halaman.perjalanan_tambah', compact('paket'));
+        return view ('halaman.perjalanan_tambah', compact('paket'));
     }
 
     function submit(Request $request){
@@ -59,7 +59,7 @@ class PerjalananController extends Controller
         $perjalanan->hotel_mekkah = $request->hotel_mekkah;
         $perjalanan->hotel_madinah = $request->hotel_madinah;
         $perjalanan->update();
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Perjalanan berhasil di edit');
     }
     
     function uploadRundown(Request $request, $id)  {
@@ -92,6 +92,6 @@ class PerjalananController extends Controller
         } else{
             return redirect()->back()->with('error','Anda tidak dapat menghapus perjalanan karna sudah terdapat pemesanan');
         }
-        return redirect('/perjalanan')->with('success', "Perjalanan berhasil dihapus");
+        return redirect('/perjalanan')->with('success', "Perjalanan berhasil di hapus");
     }
 }

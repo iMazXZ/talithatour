@@ -43,17 +43,10 @@
         <div class="container-fluid bg-primary px-5 d-none d-lg-block">
             <div class="row gx-0">
                 <div class="col-lg-8 text-center text-lg-start mb-2 mb-lg-0">
-                    <div class="d-inline-flex align-items-center" style="height: 45px;">
-                        <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i class="fab fa-twitter fw-normal"></i></a>
-                        <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i class="fab fa-facebook-f fw-normal"></i></a>
-                        <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i class="fab fa-linkedin-in fw-normal"></i></a>
-                        <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i class="fab fa-instagram fw-normal"></i></a>
-                        <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle" href=""><i class="fab fa-youtube fw-normal"></i></a>
-                    </div>
                 </div>
                 <div class="col-lg-4 text-center text-lg-end">
                     <div class="d-inline-flex align-items-center" style="height: 45px;">
-                        <a href="/registrasi"><small class="me-3 text-light"><i class="fa fa-user me-2"></i>Register</small></a>
+                        <a href="/registrasi"><small class="me-3 text-light"><i class="fa fa-user me-2"></i>Registrasi</small></a>
                         <a href="/login"><small class="me-3 text-light"><i class="fa fa-sign-in-alt me-2"></i>Login</small></a>
                         <div class="dropdown">
                             <a href="#" class="dropdown-toggle text-light" data-bs-toggle="dropdown"><small><i class="fa fa-home me-2"></i> My Dashboard</small></a>
@@ -83,11 +76,12 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarCollapse">
                     <div class="navbar-nav ms-auto py-0">
-                        <a href="index.html" class="nav-item nav-link active">Home</a>
-                        <a href="about.html" class="nav-item nav-link">Profil Kami</a>
-                        <a href="about.html" class="nav-item nav-link">Paket Umroh</a>
-                        <a href="services.html" class="nav-item nav-link">Galeri</a>
-                        <a href="packages.html" class="nav-item nav-link">Kontak Kami</a>
+                        <a href="/" class="nav-item nav-link active">Home</a>
+                        <a href="#tentang_kami" class="nav-item nav-link">Tentang Kami</a>
+                        <a href="#data_paket" class="nav-item nav-link">Paket</a>
+                        <a href="#galeri" class="nav-item nav-link">Galeri</a>
+                        <a href="#fasilitas" class="nav-item nav-link">Fasilitas</a>
+                        <a href="#kontak_kami" class="nav-item nav-link">Kontak Kami</a>
                         <div class="nav-item dropdown">
                             </div>
                         </div>
@@ -97,7 +91,7 @@
             </nav>
         <!-- Navbar & Hero End -->
          
-            <!-- Carousel Start -->
+            <!-- Carousel halaman Start -->
             <div class="carousel-header">
                 <div id="carouselId" class="carousel slide" data-bs-ride="carousel">
                     <ol class="carousel-indicators">
@@ -114,9 +108,6 @@
                                     <h1 class="display-2 text-capitalize text-white mb-4">PT Talitha Aldi Lestari</h1>
                                     <p class="mb-5 fs-5">Pendamping  Perjalanan Ibadah Anda
                                     </p>
-                                    <div class="d-flex align-items-center justify-content-center">
-                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="#">Lihat Paket</a>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -128,9 +119,6 @@
                                     <h1 class="display-2 text-capitalize text-white mb-4">PT Talitha Aldi Lestari</h1>
                                     <p class="mb-5 fs-5">Umroh Murah Umroh Mudah 
                                     </p>
-                                    <div class="d-flex align-items-center justify-content-center">
-                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="#">Lihat Paket</a>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -142,9 +130,6 @@
                                     <h1 class="display-2 text-capitalize text-white mb-4">PT Talitha Aldi Lestari</h1>
                                     <p class="mb-5 fs-5">PT. Talitha Aldi Lestari siap menjadi teman perjalanan anda ke tanah suci. Kami mengutamakan kualitas layanan demi keamanan dan kenyamanan ibadah anda Bersama keluarga. 
                                     </p>
-                                    <div class="d-flex align-items-center justify-content-center">
-                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="#">Lihat Paket</a>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -159,10 +144,10 @@
                     </button>
                 </div>
             </div>
-            <!-- Carousel End -->
+            <!-- Carousel halaman End -->
 
-        <!-- About Start -->
-        <div class="container-fluid about py-5">
+        <!-- tentang kami Start -->
+        <div class="container-fluid about py-5" id = 'tentang_kami'>
             <div class="container py-5">
                 <div class="row g-5 align-items-center">
                     <div class="col-lg-5">
@@ -201,18 +186,17 @@
                                 <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Inovatif, progresif dan bekerja keras untuk memberikan pelayanan terbaik kepada segenap pelanggan.</p>
                             </div>
                         </div>
-                        <a class="btn btn-primary rounded-pill py-3 px-5 mt-2" href="">Read More</a>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- About End -->
+        <!-- tentang kami End -->
 
         <!-- Paket Start -->
-        <div class="container-fluid packages py-5">
+        <div class="container-fluid packages py-5" id = 'data_paket'>
             <div class="container py-5">
                 <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                    <h5 class="section-title px-3">Paket Umroh</h5>
+                    <h5 class="section-title px-3">Paket</h5>
                     <h1 class="mb-0">Rekomendasi Paket Umroh</h1>
                 </div>
                 <div class="row justify-content-center" id ="data-paket">
@@ -234,7 +218,7 @@
                                     <div class="mb-3">
                                         {{ $data->hotel}}
                                     </div>
-                                    <p class="mb-4">{{$data->deskripsi}}</p>
+                                    <p class="mb-4">{!!$data->fasilitas!!}</p>
                                 </div>
                                 <div class="row bg-primary rounded-bottom mx-0">
                                     <div class="col-6"></div>
@@ -252,7 +236,7 @@
         <!-- Paket End -->
 
         <!-- Galeri Start -->
-        <div class="container-fluid destination py-5">
+        <div class="container-fluid destination py-5" id = 'galeri'>
             <div class="container py-5">
                 <div class="mx-auto text-center mb-5" style="max-width: 900px;">
                     <h5 class="section-title px-3">Galeri</h5>
@@ -411,7 +395,7 @@
         <!-- Galeri End -->
 
         <!-- Fasilitas Start -->
-        <div class="container-fluid ExploreTour py-5">
+        <div class="container-fluid ExploreTour py-5" id ='fasilitas'>
             <div class="container py-5">
                 <div class="mx-auto text-center mb-5" style="max-width: 900px;">
                     <h5 class="section-title px-3">Fasilitas Jamaah</h5>
@@ -500,9 +484,6 @@
                         </div>
                     </div>
                     <div class="col-12">
-                        <div class="text-center">
-                            <a class="btn btn-primary rounded-pill py-3 px-5 mt-2" href="">Service More</a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -510,7 +491,7 @@
         <!-- Fasilitas End -->
 
         <!-- Kontak Start -->
-        <div class="container-fluid footer py-5">
+        <div class="container-fluid footer py-5" id = 'kontak_kami'>
             <div class="container py-5">
                 <div class="row g-5">
                     <div class="col-md-6 col-lg-6 col-xl-3">
@@ -518,15 +499,9 @@
                             <h4 class="mb-4 text-white">Contact</h4>
                             <a href=""><i class="fas fa-home me-2"></i> Jl. Raden Intan No. 71 Imopuro, Metro Pusat, Kota Metro, Lampung, 34124</a>
                             <a href=""><i class="fas fa-envelope me-2"></i>lampungtalitha@gmail.com</a>
+                            <a href=""><i class="fab fa-instagram me-2"></i>talithaaldilestari</a>
                             <a href=""><i class="fas fa-phone me-2"></i>081237536116</a>
                             <a href="" class="mb-3"><i class="fas fa-print me-2"></i>0725-7858709</a>
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-share fa-2x text-white me-2"></i>
-                                <a class="btn-square btn btn-primary rounded-circle mx-1" href=""><i class="fab fa-facebook-f"></i></a>
-                                <a class="btn-square btn btn-primary rounded-circle mx-1" href=""><i class="fab fa-twitter"></i></a>
-                                <a class="btn-square btn btn-primary rounded-circle mx-1" href=""><i class="fab fa-instagram"></i></a>
-                                <a class="btn-square btn btn-primary rounded-circle mx-1" href=""><i class="fab fa-linkedin-in"></i></a>
-                            </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-6 col-xl-3">
@@ -564,7 +539,7 @@
             <div class="container">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-5 text-center text-md-end mb-md-0">
-                        <i class="fas fa-copyright me-2"></i><a class="text-white" href="#">2024</a>
+                        <i class="fas fa-copyright me-2"></i><a class="text-white" href="#">2025</a>
                     </div>
                     <div class="col-md-6 text-center text-md-start">
                         <!--/*** This template is free as long as you keep the below author’s credit link/attribution link/backlink. ***/-->

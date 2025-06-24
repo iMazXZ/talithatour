@@ -8,6 +8,12 @@
   </div>
 @endif
 
+@if (session('success'))
+  <div class="alert alert-success">
+    {{ session('success') }}
+  </div>
+@endif
+
 <div class="title">
   <d class="d-flex">   
     <h3>Detail Perjalanan</h3>
@@ -20,8 +26,10 @@
     <li>Nama Paket : {{ $paket->judul }}</li>
     <li>Kuota: {{$perjalanan->jamaah()->count()}}/{{ $perjalanan->kuota_jamaah }}</li>
     <li>Tanggal Keberangkatan : {{ date('d/m/Y', strtotime($perjalanan->tanggal_keberangkatan)) }}</li>
-    <li>Tanggal Kepulangan : {{ $perjalanan->tanggal_kepulangan }}</li>
+    <li>Tanggal Kepulangan : {{ date('d/m/Y', strtotime($perjalanan->tanggal_kepulangan)) }}</li>
     <li>Biaya Perorang : Rp{{ number_format($perjalanan->harga,0,'.','.') }}</li>
+    <li>Hotel Mekkah : {{ $perjalanan->hotel_mekkah }}</li>
+    <li>Hotel Madinah : {{ $perjalanan->hotel_madinah }}</li>
     @if ($perjalanan->rundown)
         <li>Rundown Perjalanan : <a href="{{ asset('upload/rundown/'.$perjalanan->rundown) }}" download="">Download</a> </li>
     @endif

@@ -1,4 +1,4 @@
-@extends('halaman.layout')
+@extends ('halaman.layout')
 
 @section('konten')
 <div class="title">
@@ -31,7 +31,10 @@
           <td>{{$data->nomor_urut}}</td>
           <td>{{$data->status_pembayaran}}</td>
           <td>
+          @if (Auth::user()->level=='admin')
             <a href="/pemesanan/{{$data->id}}/detail" class="btn btn-sm btn-primary">detail</a>
+          @endif
+            
           </td>
         </tr>
         @endforeach

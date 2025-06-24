@@ -10,9 +10,11 @@
 
 <div class="title">
   <h3>Perjalanan Haji & Umroh</h3>
-  <div>
-    <a href="/perjalanan/tambah" class="btn btn-primary">Tambah Perjalanan</a>
-  </div>
+  @if (Auth::user()->level=='admin')
+    <div>
+      <a href="/perjalanan/tambah" class="btn btn-primary">Tambah Perjalanan</a>
+    </div>
+  @endif
   
 </div>
 <table class="table table-bordered mt-3">
@@ -46,7 +48,10 @@
       <td>{{ $data->hotel_mekkah }}</td>
       <td>{{ $data->hotel_madinah }}</td>
       <td>
+      @if (Auth::user()->level=='admin')
         <a href="/perjalanan/detail/{{$data->id}}" class="btn btn-sm btn-primary">detail</a>
+      @endif
+        
       </td>
     </tr>
     @endforeach

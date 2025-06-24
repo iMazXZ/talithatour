@@ -3,11 +3,11 @@
 @section('konten')
 <div class="title">
     <a href="/paket" class="">Kembali</a>
-    <h3>Tambah Paket Wisata</h3>
+    <h3>Tambah Paket Haji & Umroh</h3>
 
     @if(session('sukses'))
-        <div class="text-success">
-        {{ session('sukses') }}
+        <div class="alert alert-success">
+         {{ session('sukses') }}
         </div>
     @endif
   
@@ -23,8 +23,6 @@
     </select>
     <label>Harga</label>
     <input type="number" name="harga" class="form-control mb-2">
-    <label>Deskripsi</label>
-    <input type="text" name="deskripsi" class="form-control mb-2">
     <label>Penerbangan</label>
     <input type="text" name="penerbangan" class="form-control mb-2">
     <label>Hotel Bintang</label>
@@ -36,7 +34,7 @@
     <label>Kuota</label>
     <input type="number" name="kuota" class="form-control mb-2">
     <label>Fasilitas</label>
-    <input type="text" name="fasilitas" class="form-control mb-2">
+    <input type="text" name="fasilitas" class="form-control mb-2" id="mytextarea">
     <label>Foto</label>
     <input type="file" name="foto" class="form-control mb-2">
     <button class="btn btn-primary">Tambah</button>

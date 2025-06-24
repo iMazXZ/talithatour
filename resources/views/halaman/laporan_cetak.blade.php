@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cetak Perjalanan</title>
+    <title>Cetak Laporan</title>
+
     <style>
         body {
             margin: 0 0.5cm;
@@ -42,11 +43,16 @@
     </style>
 </head>
 <body onload="window.print()">
-    <button class="no-print" onclick="window.history.back()">Kembali</button>
+    <button class="btn btn-primary no-print mt-2" onclick="window.history.back()">Kembali</button>
+    <button class="btn btn-success no-print" onclick="window.print()">Cetak Laporan</button>
     
     <div class="center">
         <img src="/admin/images/logos/logo.png" width="70%" alt="">
-        <h3>LAPORAN JAMAAH DAN JADWAL KEBERANGKATAN</h3>
+        @if (request('tipe') == "kepulangan")
+            <h3>LAPORAN KEPULANGAN JAMAAH</h3>
+        @else
+            <h3>LAPORAN JAMAAH DAN JADWAL KEBERANGKATAN</h3>
+        @endif
         <h3>PT.TALITHA ALDI LESTARI</h3>
     </div>
 
@@ -59,7 +65,11 @@
         <tr>
             <td>Perihal</td>
             <td>:</td>
-            <td><b>Laporan Jamaah Dan Jadwal Keberangkatan</b></td>
+            @if (request('tipe') == "kepulangan")
+                <td><b>Laporan Kepulangan jamaah</b></td>
+            @else
+                <td><b>Laporan Jamaah Dan Jadwal Keberangkatan</b></td>
+            @endif
         </tr>
     </table>
 
@@ -73,10 +83,13 @@
     </div>
 
     <div class="my-2">Dengan hormat,</div>
-    <p>
-        Bersama ini kami sampaikan laporan jumlah jamaah dan jadwal keberangkatan tahun {{ date('Y', strtotime($perjalanan->tanggal_keberangkatan)) }}. <br>
-        Berikut adalah data jamaah yang akan berangkat pada bulan {{ date('F Y', strtotime($perjalanan->tanggal_keberangkatan)) }}:
-    </p>
+    @if (request('tipe') == "kepulangan")
+        <p><b>Bersama ini kami sampaikan laporan kepulangan tahun {{ date('Y', strtotime($perjalanan->tanggal_keberangkatan)) }}. <br>
+        Berikut adalah data jamaah yang telah pulang pada bulan {{ date('F Y', strtotime($perjalanan->tanggal_keberangkatan)) }}</b></p>
+    @else
+        <p><b>Bersama ini kami sampaikan laporan jumlah jamaah dan jadwal keberangkatan tahun {{ date('Y', strtotime($perjalanan->tanggal_keberangkatan)) }}. <br>
+        Berikut adalah data jamaah yang akan berangkat pada bulan {{ date('F Y', strtotime($perjalanan->tanggal_keberangkatan)) }}:</b></p>
+    @endif
 
     <b class="mt-2">1. Data Jamaah</b>
     <table class="table-jamaah">
@@ -108,7 +121,12 @@
             @endforeach
         </tbody>
     </table>
-    <p style="margin-bottom: 1cm;">Total jamaah yang berangkat pada tanggal {{ date('d/m/Y', strtotime($perjalanan->tanggal_keberangkatan)) }} sampai {{ date('d/m/Y', strtotime($perjalanan->tanggal_kepulangan)) }}: {{ $perjalanan->jamaah()->count() }} orang</p>
+    @if (request('tipe') == "kepulangan")
+        <p style="margin-bottom: 1cm;">Total jamaah yang pulang pada tanggal {{ date('d/m/Y', strtotime($perjalanan->tanggal_kepulangan)) }} : {{ $perjalanan->kepulangan->jumlah_jamaah }} orang</p>
+    @else
+        <p style="margin-bottom: 1cm;">Total jamaah yang berangkat pada tanggal {{ date('d/m/Y', strtotime($perjalanan->tanggal_keberangkatan)) }} sampai {{ date('d/m/Y', strtotime($perjalanan->tanggal_kepulangan)) }}: {{ $perjalanan->jamaah()->count() }} orang</p>
+    @endif
+    
 
     <table width="100%" class="mt-2">
         <tr>

@@ -26,6 +26,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/paket', [PaketController::class,'tampil']);
     Route::get('/paket/tambah', [PaketController::class,'tambah']);
     Route::post('/paket/submit', [PaketController::class,'submit']);
+    Route::get('/paket/detail/{id}', [PaketController::class,'detail']);
+    Route::post('/paket/update/{id}', [PaketController::class,'update']);
+    Route::post('/paket/delete/{id}', [PaketController::class,'delete']);
     
     
     Route::get('/perjalanan', [PerjalananController::class,'tampil']);
@@ -47,6 +50,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/formulir', [FormulirController::class,'tampil']);
     Route::get('/laporan', [LaporanController::class,'tampil']);
     Route::get('/laporan/cetak/{id}', [LaporanController::class,'cetak']);
+    Route::post('/laporan/validasi/{id}', [LaporanController::class,'validasi']);
+    Route::post('/laporan/kepulangan/{id}', [LaporanController::class,'kepulangan']);
 
     Route::get('/data-pemesanan', [PemesananController::class,'dataPemesanan']);
     Route::post('/data-pemesanan/{id}/status', [PemesananController::class,'dataPemesananStatus']);

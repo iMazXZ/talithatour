@@ -121,12 +121,6 @@
                 <i class="ti ti-menu-2"></i>
               </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link nav-icon-hover" href="javascript:void(0)">
-                <i class="ti ti-bell-ringing"></i>
-                <div class="notification bg-primary rounded-circle"></div>
-              </a>
-            </li>
           </ul>
           <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
             <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
@@ -169,12 +163,13 @@
 
         <div class="py-6 mt-5 px-6 text-center">
           <div class="bi bi-c-circle">
-          <p class="mb-0 fs-4">2024<a href="" target="_blank" class="pe-3 text-primary text-decoration-underline"></a> <a href="">Galuh Retno Muninggar</a></p>
+            <p class="mb-0 fs-4">2025<a href="" target="_blank" class="pe-3 text-primary text-decoration-underline"></a> <a href="">Galuh Retno Muninggar</a></p>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/7.6.1/tinymce.min.js" integrity="sha512-bib7srucEhHYYWglYvGY+EQb0JAAW0qSOXpkPTMgCgW8eLtswHA/K4TKyD4+FiXcRHcy8z7boYxk0HTACCTFMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="/admin/libs/jquery/dist/jquery.min.js"></script>
   <script src="/admin/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/admin/js/sidebarmenu.js"></script>
@@ -182,6 +177,12 @@
   <script src="/admin/libs/apexcharts/dist/apexcharts.min.js"></script>
   <script src="/admin/libs/simplebar/dist/simplebar.js"></script>
   <script src="/admin/js/dashboard.js"></script>
+
+  <script>
+      tinymce.init({
+        selector: '#mytextarea'
+      });
+    </script>
 </body>
 
 </html>

@@ -21,4 +21,9 @@ class Perjalanan extends Model
     function jamaah()  {
         return $this->pemesanan()->where('nomor_urut', '!=', null);
     }
+
+    
+    function kepulangan() {
+        return $this->hasOne(Kepulangan::class, 'id_perjalanan');
+    }
 }

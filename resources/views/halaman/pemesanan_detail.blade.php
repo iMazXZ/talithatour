@@ -9,7 +9,7 @@
     <div class="row">
         <div class="col-md-5">
             <img src="{{ asset('upload/gambar/'.$paket->foto)}}" class="img-fluid w-100 rounded" alt="Image">
-            <div class="packages-price">Harga: {{ number_format($pemesanan->perjalanan->harga, 0,'.', '.') }}</div>
+            <div class="packages-price">Harga: Rp{{ number_format($pemesanan->perjalanan->harga, 0,'.', '.') }}</div>
             <h5 class="mb-0">{{ $paket->judul }}</h5>
             <p>{{$paket->deskripsi}}</p>
             @if ($pemesanan->perjalanan->rundown)

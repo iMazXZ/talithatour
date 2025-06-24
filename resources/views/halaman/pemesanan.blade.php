@@ -2,7 +2,7 @@
 
 @section('konten')
 <div class="title">
-  <h3>Pemesanan Paket Umroh & Haji</h3>
+  <h3>Pemesanan Paket Haji & Umroh</h3>
 </div>
 
 <div class="container-fluid">
