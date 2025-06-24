@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -51,5 +52,39 @@ class AuthController extends Controller
         Auth::logout();
         return redirect('/');
         
+    }
+
+    function profil()  {
+        $user=Auth::user();
+        return view('halaman.profil', compact('user'));
+    }
+
+    function profil_update(Request $request) {
+        $nama = $request->nama;
+        $email = $request->email;
+
+        $user = Auth::user();
+        $user->nama = $nama;
+        $user->email = $email;
+
+        $user->save();
+        return redirect()->back();
+
+    }
+    function password_update(Request $request) {
+        $password_lama = $request->password_lama;
+        $password_baru = $request->password_baru;
+
+        $user = Auth::user();
+        
+        if (Hash::check($password_lama, $user->password)) {
+            $user->password = bcrypt($password_baru);
+        } else {
+            return redirect()->back()->with('error', 'Password lama salah');
+        }
+
+        $user->save();
+        return redirect()->back()->with('success', 'Berhasil merubah password');
+
     }
 }

@@ -40,6 +40,16 @@
                 display: none;
             }
         }
+        .btn-primary {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+        }
+        .btn-success {
+            background-color: green;
+            color: white;
+            padding: 10px 20px;
+        }
     </style>
 </head>
 <body onload="window.print()">

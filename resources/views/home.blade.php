@@ -8,6 +8,7 @@
         <meta content="" name="keywords">
         <meta content="" name="description">
 
+  <link rel="shortcut icon" type="image/png" href="/admin/images/logos/logo.png" />
         <!-- Google Web Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,18 +47,14 @@
                 </div>
                 <div class="col-lg-4 text-center text-lg-end">
                     <div class="d-inline-flex align-items-center" style="height: 45px;">
+                        @if(!Auth::check())
                         <a href="/registrasi"><small class="me-3 text-light"><i class="fa fa-user me-2"></i>Registrasi</small></a>
                         <a href="/login"><small class="me-3 text-light"><i class="fa fa-sign-in-alt me-2"></i>Login</small></a>
+                        @else
                         <div class="dropdown">
-                            <a href="#" class="dropdown-toggle text-light" data-bs-toggle="dropdown"><small><i class="fa fa-home me-2"></i> My Dashboard</small></a>
-                            <div class="dropdown-menu rounded">
-                                <a href="#" class="dropdown-item"><i class="fas fa-user-alt me-2"></i> My Profile</a>
-                                <a href="#" class="dropdown-item"><i class="fas fa-comment-alt me-2"></i> Inbox</a>
-                                <a href="#" class="dropdown-item"><i class="fas fa-bell me-2"></i> Notifications</a>
-                                <a href="#" class="dropdown-item"><i class="fas fa-cog me-2"></i> Account Settings</a>
-                                <a href="#" class="dropdown-item"><i class="fas fa-power-off me-2"></i> Log Out</a>
-                            </div>
+                            <a href="/dashboard" class="text-light"><small><i class="fa fa-home me-2"></i> Hallo, {{ Auth::user()->nama }}</small></a>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>

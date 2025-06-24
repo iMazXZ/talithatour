@@ -18,9 +18,9 @@
           <th>Status Pembayaran</th>
           <th>Aksi</th>
         </tr>
-        @foreach ($pemesanan as $data)
+        @foreach ($pemesanan as $no=>$data)
         <tr>
-          <td>{{$data->id}}</td>
+          <td>{{$no+1}}</td>
           <td>{{date('d/m/Y', strtotime($data->created_at))}}</td>
           <td>
             {{$data->perjalanan->paket->judul}} <br>

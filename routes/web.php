@@ -21,6 +21,9 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class,'logout']);
+    Route::get('/profil', [AuthController::class,'profil']);
+    Route::post('/profil/update', [AuthController::class,'profil_update']);
+    Route::post('/password/update', [AuthController::class,'password_update']);
     Route::get('/dashboard', [DashboardController::class,'tampil']);
     
     Route::get('/paket', [PaketController::class,'tampil']);
