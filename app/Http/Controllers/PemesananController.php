@@ -131,7 +131,7 @@ class PemesananController extends Controller
         $pemesanan = Pemesanan::find($id);
         $jenis= $request->jenis;
 
-        //penerapan metode FCFS
+        //Penerapan Metode FCFS
         $jamaah_terdaftar = $pemesanan->perjalanan->jamaah()->get();
         $no_urut_baru = $jamaah_terdaftar->count() + 1;
 

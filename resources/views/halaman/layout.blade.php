@@ -99,7 +99,7 @@
             <li class="sidebar-item">
               <a class="sidebar-link" href="/laporan" aria-expanded="false">
                 <span>
-                  <i class="bi bi-folder2-open"></i>
+                  <i class="bi bi-file-text"></i>
                 </span>
                 <span class="hide-menu">Laporan</span>
               </a>

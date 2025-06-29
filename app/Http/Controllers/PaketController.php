@@ -45,7 +45,7 @@ class PaketController extends Controller
         $paket->foto= $nama_foto;
         $paket->save();
 
-        return redirect()->back()->with('sukses','paket berhasil di tambahkan');
+        return redirect()->back()->with('sukses','Paket berhasil di tambahkan');
 
 
     }
@@ -95,6 +95,6 @@ class PaketController extends Controller
         } else{
             return redirect()->back()->with('error','Anda tidak dapat menghapus paket karna sudah terdapat perjalanan');
         }
-        return redirect('/paket')->with('success', "paket berhasil dihapus");
+        return redirect('/paket')->with('success', "Paket berhasil dihapus");
     }
 }
