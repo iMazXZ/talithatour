@@ -42,7 +42,13 @@
       <td>{{ $data->penerbangan }}</td>
       <td>{{ $data->hotel }}</td>
       <td>{{ $data->kuota }}</td>
-      <td>{!!  $data->fasilitas !!}</td>
+      <td>
+    <ul class="mb-0 ps-3">
+        @foreach(explode("\n", $data->fasilitas) as $fasilitas)
+            <li>{{ $fasilitas }}</li>
+        @endforeach
+    </ul>
+</td>
       <td>
         <img src="{{ asset('upload/gambar/'.$data->foto)}}" width="100px" alt="">
       </td>

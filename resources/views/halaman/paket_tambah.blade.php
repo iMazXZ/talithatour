@@ -34,9 +34,40 @@
     <label>Kuota</label>
     <input type="number" name="kuota" class="form-control mb-2">
     <label>Fasilitas</label>
-    <input type="text" name="fasilitas" class="form-control mb-2" id="mytextarea">
+<textarea name="fasilitas" class="form-control mb-2" id="mytextarea" rows="10">
+<ol>
+<li>Visa Umroh</li>
+<li>Tiket Pesawat PP</li>
+<li>Perlengkapan Umroh</li>
+<li>Pembimbing & Manasik</li>
+<li>Handling Domestik & Internasional</li>
+<li>Ziarah Mekkah & Madinah</li>
+<li>Makan Sehari 3X Masakan Indonesia</li>
+<li>Air Zam Zam 5 Liter</li>
+<li>Koper Besar</li>
+<li>Koper Kecil</li>
+<li>Tas</li>
+<li>Kain Ihram</li>
+<li>Sabuk</li>
+<li>Mukena</li>
+<li>Jilbab</li>
+<li>Syal</li>
+<li>Buku Doa</li>
+<li>Batik</li>
+</ol>
+</textarea>
     <label>Foto</label>
     <input type="file" name="foto" class="form-control mb-2">
     <button class="btn btn-primary">Tambah</button>
 </form>
 @endsection
+<script>
+  tinymce.init({
+    selector: '#mytextarea',
+    menubar: false,
+    plugins: 'lists',
+    toolbar: 'undo redo | bold italic | bullist numlist',
+    forced_root_block: '', // mencegah <p> otomatis
+    content_style: "ol { margin-left: 1.5em; }"
+  });
+</script>
