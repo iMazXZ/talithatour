@@ -8,6 +8,7 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PaketController;
 use App\Http\Controllers\PemesananController;
 use App\Http\Controllers\PerjalananController;
+ use App\Http\Controllers\RundownController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -41,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/perjalanan/rundown/{id}', [PerjalananController::class,'uploadRundown']);
     Route::post('/perjalanan/update/{id}', [PerjalananController::class,'update']);
     Route::post('/perjalanan/delete/{id}', [PerjalananController::class,'delete']);
+    Route::get('/rundown/cetak/{id}', [PerjalananController::class,'cetakRundown']);
 
     Route::get('/pesan-paket/{id}', [PemesananController::class, 'pesanPaket']);
     Route::post('/pesan-paket/{id}/submit', [PemesananController::class, 'pesanPaketSubmit']);
@@ -60,7 +62,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/data-pemesanan', [PemesananController::class,'dataPemesanan']);
     Route::post('/data-pemesanan/{id}/status', [PemesananController::class,'dataPemesananStatus']);
 
+   Route::get('/user/rundown/{paket}', [RundownController::class, 'userView'])->name('rundown.userpaket');
 
+    Route::get('/rundown/paket/{paket}', [RundownController::class, 'showByPaket'])->name('rundown.paket');
+    Route::post('/rundown/store-multiple', [RundownController::class, 'storeMultiple'])->name('rundown.storeMultiple');
+    
+    Route::get('/rundown-user', [RundownController::class, 'userBlank'])->name('rundown.user');
+    Route::get('/rundown-user/{paket}', [RundownController::class, 'userView'])->name('rundown.userpaket');
+    Route::resource('rundown', RundownController::class);
+    Route::get('/rundown-user/{paket}/download', [RundownController::class, 'downloadPdf'])->name('rundown.download');
 });
 
 

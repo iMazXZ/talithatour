@@ -12,11 +12,7 @@
             <div class="packages-price">Harga: Rp{{ number_format($pemesanan->perjalanan->harga, 0,'.', '.') }}</div>
             <h5 class="mb-0">{{ $paket->judul }}</h5>
             <p>{{$paket->deskripsi}}</p>
-            @if ($pemesanan->perjalanan->rundown)
-            <p>
-                <a href="/upload/rundown/{{ $pemesanan->perjalanan->rundown }}" class="btn btn-success w-100" download="">Download Rundown</a>
-            </p>
-            @endif
+
             <form class="mt-2">
                 @csrf
                 <label>Perjalanan yang dipilih</label>

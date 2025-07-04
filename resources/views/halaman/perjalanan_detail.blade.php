@@ -18,7 +18,6 @@
   <d class="d-flex">   
     <h3>Detail Perjalanan</h3>
     <div class="ms-auto">
-        <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#uploadrundown">Upload Rundown</a>
         <a href="#" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editperjalanan">Ubah Perjalanan</a>
     </div>
   </div>

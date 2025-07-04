@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
@@ -8,18 +8,13 @@
   <link rel="shortcut icon" type="image/png" href="/admin/images/logos/logo.png" />
   <link rel="stylesheet" href="/admin/css/styles.min.css" />
   <link rel="stylesheet" href="/lib/bootstrap-icons/font/bootstrap-icons.css">
-
   <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
-  
 </head>
 
 <body>
-  <!--  Body Wrapper -->
-  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
-    data-sidebar-position="fixed" data-header-position="fixed">
+  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed">
     <!-- Sidebar Start -->
     <aside class="left-sidebar">
-      <!-- Sidebar scroll-->
       <div>
         <div class="brand-logo d-flex align-items-center justify-content-between">
           <a href="/" class="text-nowrap logo-img">
@@ -29,7 +24,6 @@
             <i class="ti ti-x fs-8"></i>
           </div>
         </div>
-        <!-- Sidebar navigation-->
         <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
           <ul id="sidebarnav">
             <li class="nav-small-cap">
@@ -38,9 +32,7 @@
             </li>
             <li class="sidebar-item">
               <a class="sidebar-link" href="/dashboard" aria-expanded="false">
-                <span>
-                  <i class="ti ti-layout-dashboard"></i>
-                </span>
+                <span><i class="ti ti-layout-dashboard"></i></span>
                 <span class="hide-menu">Dashboard</span>
               </a>
             </li>
@@ -51,18 +43,20 @@
             @if(Auth::user()->level != 'konsumen')
             <li class="sidebar-item">
               <a class="sidebar-link" href="/paket" aria-expanded="false">
-                <span>
-                  <i class="bi bi-box-fill"></i>
-                </span>
+                <span><i class="bi bi-box-fill"></i></span>
                 <span class="hide-menu">Paket Haji & Umroh</span>
               </a>
             </li>
             <li class="sidebar-item">
               <a class="sidebar-link" href="/perjalanan" aria-expanded="false">
-                <span>
-                  <i class="bi bi-airplane"></i>
-                </span>
+                <span><i class="bi bi-airplane"></i></span>
                 <span class="hide-menu">Perjalanan Haji & Umroh</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="/rundown" aria-expanded="false">
+                <span><i class="bi bi-journal-richtext"></i></span>
+                <span class="hide-menu">Rundown Perjalanan</span>
               </a>
             </li>
             @endif
@@ -70,60 +64,53 @@
             @if(Auth::user()->level == 'konsumen')
             <li class="sidebar-item">
               <a class="sidebar-link" href="/pemesanan" aria-expanded="false">
-                <span>
-                  <i class="bi bi-envelope-paper"></i>
-                </span>
+                <span><i class="bi bi-envelope-paper"></i></span>
                 <span class="hide-menu">Daftar Pemesanan</span>
               </a>
             </li>
             <li class="sidebar-item">
               <a class="sidebar-link" href="/#data-paket" aria-expanded="false">
-                <span>
-                  <i class="bi bi-envelope-paper"></i>
-                </span>
+                <span><i class="bi bi-envelope-paper"></i></span>
                 <span class="hide-menu">Pesan Paket</span>
               </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="{{ route('rundown.user') }}">
+
+                  <span><i class="bi bi-journal-check"></i></span>
+                  <span class="hide-menu">Rundown Saya</span>
+                </a>
             </li>
             @endif
 
             @if(Auth::user()->level != 'konsumen')
             <li class="sidebar-item">
               <a class="sidebar-link" href="/data-pemesanan" aria-expanded="false">
-                <span>
-                  <i class="bi bi-journal-text"></i>
-                </span>
+                <span><i class="bi bi-journal-text"></i></span>
                 <span class="hide-menu">Data Pemesanan</span>
               </a>
             </li>
-
             <li class="sidebar-item">
               <a class="sidebar-link" href="/laporan" aria-expanded="false">
-                <span>
-                  <i class="bi bi-file-text"></i>
-                </span>
+                <span><i class="bi bi-file-text"></i></span>
                 <span class="hide-menu">Laporan</span>
               </a>
             </li>
             <li class="sidebar-item">
               <a class="sidebar-link" href="/laporan/arsip" aria-expanded="false">
-                <span>
-                  <i class="bi bi-folder2-open"></i>
-                </span>
+                <span><i class="bi bi-folder2-open"></i></span>
                 <span class="hide-menu">Arsip Laporan</span>
               </a>
             </li>
             @endif
           </ul>
-          
         </nav>
-        <!-- End Sidebar navigation -->
       </div>
-      <!-- End Sidebar scroll-->
     </aside>
-    <!--  Sidebar End -->
-    <!--  Main wrapper -->
+    <!-- Sidebar End -->
+
     <div class="body-wrapper">
-      <!--  Header Start -->
+      <!-- Header Start -->
       <header class="app-header">
         <nav class="navbar navbar-expand-lg navbar-light">
           <ul class="navbar-nav">
@@ -136,8 +123,7 @@
           <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
             <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
               <li class="nav-item dropdown">
-                <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown"
-                  aria-expanded="false">
+                <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown" aria-expanded="false">
                   <img src="/admin/images/profile/profil2.jpg" alt="" width="35" height="35" class="rounded-circle">
                 </a>
                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2">
@@ -146,11 +132,10 @@
                       <i class="ti ti-user fs-6"></i>
                       <p class="mb-0 fs-3">My Profile</p>
                     </a>
-                    <form action="/logout" method="post" style="display:inline-block; width: 100%;">
-                        @csrf
-                        <button class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</button>
+                    <form action="/logout" method="post">
+                      @csrf
+                      <button class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</button>
                     </form>
-
                   </div>
                 </div>
               </li>
@@ -158,21 +143,21 @@
           </div>
         </nav>
       </header>
-      <!--  Header End -->
-      <div class="container-fluid">
-        <!--  Row 1 -->
-        
-        @yield('konten')
+      <!-- Header End -->
 
+      <div class="container-fluid">
+        @yield('konten')
         <div class="py-6 mt-5 px-6 text-center">
-            <p class="mb-0 fs-4">
-              <i class="bi bi-c-circle"></i>
-              2025<a href="" target="_blank" class="pe-3 text-primary text-decoration-underline"></a> <a href="">Galuh Retno Muninggar</a></p>
+          <p class="mb-0 fs-4">
+            <i class="bi bi-c-circle"></i>
+            2025 <a href="">Galuh Retno Muninggar</a>
+          </p>
         </div>
       </div>
     </div>
   </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/7.6.1/tinymce.min.js" integrity="sha512-bib7srucEhHYYWglYvGY+EQb0JAAW0qSOXpkPTMgCgW8eLtswHA/K4TKyD4+FiXcRHcy8z7boYxk0HTACCTFMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/7.6.1/tinymce.min.js" crossorigin="anonymous"></script>
   <script src="/admin/libs/jquery/dist/jquery.min.js"></script>
   <script src="/admin/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/admin/js/sidebarmenu.js"></script>
@@ -180,16 +165,12 @@
   <script src="/admin/libs/simplebar/dist/simplebar.js"></script>
   <script src="/admin/js/dashboard.js"></script>
   <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
-
   <script>
-      tinymce.init({
-        selector: '#mytextarea'
-      });
-
-      $(document).ready( function () {
-        $('#arsipLaporan').DataTable();
-      });
-    </script>
+    tinymce.init({ selector: '#mytextarea' });
+    $(document).ready(function () {
+      $('#arsipLaporan').DataTable();
+    });
+  </script>
 </body>
 
 </html>

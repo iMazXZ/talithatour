@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Paket;
 use App\Models\Perjalanan;
+use App\Models\Pemesanan;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class PerjalananController extends Controller
@@ -93,5 +95,15 @@ class PerjalananController extends Controller
             return redirect()->back()->with('error','Anda tidak dapat menghapus perjalanan karna sudah terdapat pemesanan');
         }
         return redirect('/perjalanan')->with('success', "Perjalanan berhasil di hapus");
+    }
+
+    function cetakRundown(Request $request, $id) {
+        Carbon::setLocale('id');
+        $perjalanan = Perjalanan::find($id);
+        $tanggal_keberangkatan = Carbon::parse($perjalanan->tanggal_keberangkatan);
+        $tanggal_kepulangan = Carbon::parse($perjalanan->tanggal_kepulangan);
+        
+        return view('halaman.rundown_cetak', compact('perjalanan', 'tanggal_keberangkatan', 'tanggal_kepulangan'));
+
     }
 }

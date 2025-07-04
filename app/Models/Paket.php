@@ -13,4 +13,10 @@ class Paket extends Model
     function perjalanan() {
         return $this->hasMany(Perjalanan::class, 'id_paket');
     }
+
+    public function rundowns()
+{
+    return $this->hasMany(Rundown::class);
+}
+
 }
