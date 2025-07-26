@@ -5,7 +5,7 @@
     <a href="/paket" class="">Kembali</a>
     <h3>Tambah Paket Haji & Umroh</h3>
 
-    @if(session('sukses'))
+    @if (session('sukses'))
         <div class="alert alert-success">
          {{ session('sukses') }}
         </div>

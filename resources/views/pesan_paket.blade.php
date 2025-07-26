@@ -71,11 +71,10 @@
                     <p class="mb-4">{{$paket->deskripsi}}</p>
                 </div>
                 <div class="col-md-8">
-                    <p>Silahkan Isi Formulir Di Bawah Ini</p>
-                    <form action="/pesan-paket/{{$paket->id}}/submit" method="post" enctype="multipart/form-data">
-                        @csrf
-                        <label>Pilih Perjalanan</label>
-                        <select name="id_perjalanan" class="form-control mb-2">
+                    <p>Silahkan Pilih tanggal perjalanan terlebih dahulu</p>
+                    <form action="" method="get" class="mb-4">
+                        <select name="pid" class="form-control mb-2" onchange="this.form.submit()">
+                            <option value=""># Pilih Perjalanan</option>
                             @foreach ($perjalanan as $data)
                                 <option value="{{ $data->id }}">
                                     {{ $data->tanggal_keberangkatan }} sampai
@@ -83,120 +82,135 @@
                                 </option>
                             @endforeach
                         </select>
-
-                        <label>Nama Lengkap</label>
-                        <input type="text" name="nama_lengkap" class="form-control mb-2">
-
-                        <label>Bin/Binti</label>
-                        <input type="text" name="bin_binti" class="form-control mb-2">
-
-                        <label>Status Perkawinan</label>
-                        <input type="text" name="status_perkawinan" class="form-control mb-2">
-
-                        <label>Tempat Lahir</label>
-                        <input type="text" name="tempat_lahir" class="form-control mb-2">
-
-                        <label>Tanggal Lahir</label>
-                        <input type="date" name="tanggal_lahir" class="form-control mb-2">
-
-                        <label>Nomor Passport</label>
-                        <input type="text" name="nomor_passport" class="form-control mb-2">
-
-                        <label>Masa Berlaku Passport</label>
-                        <input type="date" name="masa_berlaku_passport" class="form-control mb-2">
-
-                        <label>Nomor KTP</label>
-                        <input type="text" name="nomor_ktp" class="form-control mb-2">
-
-                        <label>Alamat Rumah</label>
-                        <input type="text" name="alamat_rumah" class="form-control mb-2">
-
-                        <label>Nomor HP</label>
-                        <input type="text" name="nomor_hp" class="form-control mb-2">
-
-                        <label>RT/RW</label>
-                        <input type="text" name="rt_rw" class="form-control mb-2">
-
-                        <label>Desa</label>
-                        <input type="text" name="desa" class="form-control mb-2">
-
-                        <label>Kode Pos</label>
-                        <input type="text" name="kode_pos" class="form-control mb-2">
-
-                        <label>Kecamatan</label>
-                        <input type="text" name="kecamatan" class="form-control mb-2">
-
-                        <label>Kabupaten</label>
-                        <input type="text" name="kabupaten" class="form-control mb-2">
-
-                        <label>Provinsi</label>
-                        <input type="text" name="provinsi" class="form-control mb-2">
-
-                        <label>Pekerjaan</label>
-                        <input type="text" name="pekerjaan" class="form-control mb-2">
-
-                        <label>Pas Foto</label>
-                        <input type="file" name="pas_foto" class="form-control mb-2">
-
-                        <label>Jenis Kelamin</label>
-                        <select name="jenis_kelamin" class="form-control mb-2">
-                            <option value="Laki-Laki">Laki-Laki</option>
-                            <option value="Perempuan">Perempuan</option>
-                        </select>
-
-                        <label>Agama</label>
-                        <input type="text" name="agama" class="form-control mb-2">
-
-                        <label>Nama Bapak</label>
-                        <input type="text" name="nama_bapak" class="form-control mb-2">
-
-                        <label>Nama Ibu</label>
-                        <input type="text" name="nama_ibu" class="form-control mb-2">
-
-                        <label>Jenis Kelamin Bapak</label>
-                        <input type="text" name="jenis_kelamin_bapak" class="form-control mb-2">
-
-                        <label>Jenis Kelamin Ibu</label>
-                        <input type="text" name="jenis_kelamin_ibu" class="form-control mb-2">
-
-                        <label>Tempat Lahir Bapak</label>
-                        <input type="text" name="tempat_lahir_bapak" class="form-control mb-2">
-
-                        <label>Tempat Lahir Ibu</label>
-                        <input type="text" name="tempat_lahir_ibu" class="form-control mb-2">
-
-                        <label>Tanggal Lahir Bapak</label>
-                        <input type="date" name="tanggal_lahir_bapak" class="form-control mb-2">
-
-                        <label>Tanggal Lahir Ibu</label>
-                        <input type="date" name="tanggal_lahir_ibu" class="form-control mb-2">
-
-                        <label>Pekerjaan Bapak</label>
-                        <input type="text" name="pekerjaan_bapak" class="form-control mb-2">
-
-                        <label>Pekerjaan Ibu</label>
-                        <input type="text" name="pekerjaan_ibu" class="form-control mb-2">
-
-                        <label>Nama Pasangan</label>
-                        <input type="text" name="nama_pasangan" class="form-control mb-2">
-
-                        <label>Jenis Kelamin Pasangan</label>
-                        <input type="text" name="jenis_kelamin_pasangan" class="form-control mb-2">
-
-                        <label>Tempat Lahir Pasangan</label>
-                        <input type="text" name="tempat_lahir_pasangan" class="form-control mb-2">
-
-                        <label>Tanggal Lahir Pasangan</label>
-                        <input type="date" name="tanggal_lahir_pasangan" class="form-control mb-2">
-
-                        <label>Pekerjaan Pasangan</label>
-                        <input type="text" name="pekerjaan_pasangan" class="form-control mb-2">
-
-                        <label>Dokumen Kelengkapan Foto KTP, KK, Akte Kelahiran, Buku Nikah, Paspor (jika punya) (masukkan link google drive)</label>
-                        <input type="text" name="dokumen_kelengkapan" class="form-control mb-2">
-
-                        <button class="btn btn-primary">Submit Formulir</button>
                     </form>
+                    @if (request('pid'))
+                        @php($s_perjalanan = $perjalanan->find(request('pid')))
+
+                        <p>Anda memilih perjalanan pada tanggal {{ $s_perjalanan->tanggal_keberangkatan }} sampai {{ $s_perjalanan->tanggal_kepulangan }}</p>
+                    
+                        @if ($s_perjalanan->jamaah()->count() >= $s_perjalanan->kuota_jamaah)
+                            <div class="alert alert-danger">Maaf, kuota perjalanan ini sudah penuh. Silahkan pilih paket atau perjalanan lain</div>
+                        @else
+                            <p>Silahkan Isi Formulir Di Bawah Ini</p>
+                            <form action="/pesan-paket/{{$paket->id}}/submit" method="post" enctype="multipart/form-data">
+                                @csrf
+                                <input type="hidden" name="id_perjalanan" value="{{ request('pid') }}">
+
+                                <label>Nama Lengkap</label>
+                                <input type="text" name="nama_lengkap" class="form-control mb-2">
+
+                                <label>Bin/Binti</label>
+                                <input type="text" name="bin_binti" class="form-control mb-2">
+
+                                <label>Status Perkawinan</label>
+                                <input type="text" name="status_perkawinan" class="form-control mb-2">
+
+                                <label>Tempat Lahir</label>
+                                <input type="text" name="tempat_lahir" class="form-control mb-2">
+
+                                <label>Tanggal Lahir</label>
+                                <input type="date" name="tanggal_lahir" class="form-control mb-2">
+
+                                <label>Nomor Passport</label>
+                                <input type="text" name="nomor_passport" class="form-control mb-2">
+
+                                <label>Masa Berlaku Passport</label>
+                                <input type="date" name="masa_berlaku_passport" class="form-control mb-2">
+
+                                <label>Nomor KTP</label>
+                                <input type="text" name="nomor_ktp" class="form-control mb-2">
+
+                                <label>Alamat Rumah</label>
+                                <input type="text" name="alamat_rumah" class="form-control mb-2">
+
+                                <label>Nomor HP</label>
+                                <input type="text" name="nomor_hp" class="form-control mb-2">
+
+                                <label>RT/RW</label>
+                                <input type="text" name="rt_rw" class="form-control mb-2">
+
+                                <label>Desa</label>
+                                <input type="text" name="desa" class="form-control mb-2">
+
+                                <label>Kode Pos</label>
+                                <input type="text" name="kode_pos" class="form-control mb-2">
+
+                                <label>Kecamatan</label>
+                                <input type="text" name="kecamatan" class="form-control mb-2">
+
+                                <label>Kabupaten</label>
+                                <input type="text" name="kabupaten" class="form-control mb-2">
+
+                                <label>Provinsi</label>
+                                <input type="text" name="provinsi" class="form-control mb-2">
+
+                                <label>Pekerjaan</label>
+                                <input type="text" name="pekerjaan" class="form-control mb-2">
+
+                                <label>Pas Foto</label>
+                                <input type="file" name="pas_foto" class="form-control mb-2">
+
+                                <label>Jenis Kelamin</label>
+                                <select name="jenis_kelamin" class="form-control mb-2">
+                                    <option value="Laki-Laki">Laki-Laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+
+                                <label>Agama</label>
+                                <input type="text" name="agama" class="form-control mb-2">
+
+                                <label>Nama Bapak</label>
+                                <input type="text" name="nama_bapak" class="form-control mb-2">
+
+                                <label>Nama Ibu</label>
+                                <input type="text" name="nama_ibu" class="form-control mb-2">
+
+                                <label>Jenis Kelamin Bapak</label>
+                                <input type="text" name="jenis_kelamin_bapak" class="form-control mb-2">
+
+                                <label>Jenis Kelamin Ibu</label>
+                                <input type="text" name="jenis_kelamin_ibu" class="form-control mb-2">
+
+                                <label>Tempat Lahir Bapak</label>
+                                <input type="text" name="tempat_lahir_bapak" class="form-control mb-2">
+
+                                <label>Tempat Lahir Ibu</label>
+                                <input type="text" name="tempat_lahir_ibu" class="form-control mb-2">
+
+                                <label>Tanggal Lahir Bapak</label>
+                                <input type="date" name="tanggal_lahir_bapak" class="form-control mb-2">
+
+                                <label>Tanggal Lahir Ibu</label>
+                                <input type="date" name="tanggal_lahir_ibu" class="form-control mb-2">
+
+                                <label>Pekerjaan Bapak</label>
+                                <input type="text" name="pekerjaan_bapak" class="form-control mb-2">
+
+                                <label>Pekerjaan Ibu</label>
+                                <input type="text" name="pekerjaan_ibu" class="form-control mb-2">
+
+                                <label>Nama Pasangan</label>
+                                <input type="text" name="nama_pasangan" class="form-control mb-2">
+
+                                <label>Jenis Kelamin Pasangan</label>
+                                <input type="text" name="jenis_kelamin_pasangan" class="form-control mb-2">
+
+                                <label>Tempat Lahir Pasangan</label>
+                                <input type="text" name="tempat_lahir_pasangan" class="form-control mb-2">
+
+                                <label>Tanggal Lahir Pasangan</label>
+                                <input type="date" name="tanggal_lahir_pasangan" class="form-control mb-2">
+
+                                <label>Pekerjaan Pasangan</label>
+                                <input type="text" name="pekerjaan_pasangan" class="form-control mb-2">
+
+                                <label>Dokumen Kelengkapan Foto KTP, KK, Akte Kelahiran, Buku Nikah, Paspor (jika punya) (masukkan link google drive)</label>
+                                <input type="text" name="dokumen_kelengkapan" class="form-control mb-2">
+
+                                <button class="btn btn-primary">Submit Formulir</button>
+                            </form>
+                        @endif
+                    @endif
                 </div>
             </div>
         </div>

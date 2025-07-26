@@ -15,8 +15,10 @@ class Paket extends Model
     }
 
     public function rundowns()
-{
-    return $this->hasMany(Rundown::class);
-}
+    {
+        return $this->hasMany(Rundown::class);
+    }
+
+    
 
 }

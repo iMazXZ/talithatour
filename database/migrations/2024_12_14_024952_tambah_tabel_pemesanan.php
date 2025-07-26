@@ -16,9 +16,9 @@ return new class extends Migration
             $table->integer('id_user');
             $table->integer('id_perjalanan');
             // ketika pertama kali pesan :Belum bayar
-            //ketikan sudah uploud bukti dp : Proses Pembayaran Uang Muka
+            //ketika sudah uploud bukti dp : Proses Pembayaran Uang Muka
             //ketika admin sudah meng acc dp: Menunggu Pelunasan
-            //ketikan sudah di uploud bukti lunas: Proses Pembayaran Pelunasan
+            //ketika sudah di uploud bukti lunas: Proses Pembayaran Pelunasan
             //ketika admin sudah meng acc lunas:Lunas
             $table->string('status_pembayaran', 50);
             $table->integer('nomor_urut')->nullable();
