@@ -24,6 +24,7 @@
             width: 120px; 
             height: auto;
             margin-bottom: 5px;
+            float: left;
         }
 
         .header h2 {
@@ -74,14 +75,14 @@
 </head>
 <body>
 
+
+    <img src="{{ public_path('img/logo.png') }}" alt="Logo" style="float: left; width: 120px; height: auto; margin-bottom: 5px;">
     <div class="header">
-        <img src="{{ public_path('img/logo.png') }}" alt="Logo">
         <h2>PT. Talitha Aldi Lestari</h2>
         <h2>Perwakilan Kota Metro, Lampung</h2>
-    </div>
-
     <h3>Jadwal Perjalanan {{ $paket->judul }}</h3>
-    <p class="paket-title"><strong>Paket:</strong> {{ $paket->judul }}</p>
+        <b style="margin-left: 100px;">Tanggal : {{ $rundowns->min('tanggal') }} sampai {{ $rundowns->max('tanggal') }}</b>
+    </div>
 
     <table>
         <thead>

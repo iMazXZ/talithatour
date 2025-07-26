@@ -61,6 +61,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/data-pemesanan', [PemesananController::class,'dataPemesanan']);
     Route::post('/data-pemesanan/{id}/status', [PemesananController::class,'dataPemesananStatus']);
+    Route::get('/data-pemesanan/{id}/perjalanan', [PemesananController::class,'dataPemesananPerjalanan']);
 
    Route::get('/user/rundown/{paket}', [RundownController::class, 'userView'])->name('rundown.userpaket');
 

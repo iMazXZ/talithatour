@@ -38,6 +38,7 @@ class PemesananController extends Controller
         } else{
             $pemesanan->status_pembayaran = "Proses Pembayaran Uang Muka";
             $pemesanan->bukti_dp = $nama_bukti_pembayaran;
+            $pemesanan->tanggal_dp = now();
         }
         $pemesanan->update();
         return redirect()->back();
@@ -123,8 +124,9 @@ class PemesananController extends Controller
 
     //untuk admin
     function dataPemesanan()  {
+        $perjalanan = Perjalanan::orderBy('tanggal_keberangkatan', 'DESC')->get();
         $pemesanan = Pemesanan::orderBy('id', 'desc')->get();
-        return view('halaman.data_pemesanan', compact('pemesanan'));
+        return view('halaman.data_pemesanan', compact('pemesanan', 'perjalanan'));
     }
 
     function dataPemesananStatus(Request $request, $id)  {
@@ -161,5 +163,13 @@ class PemesananController extends Controller
 
         $pemesanan->update();
         return redirect()->back();
+    }
+
+    function dataPemesananPerjalanan($id)  {
+        $perjalanan = Perjalanan::find($id);
+        $pemesanan = Pemesanan::where('id_perjalanan', $id)
+                            ->orderByRaw('ISNULL(tanggal_dp), tanggal_dp ASC')
+                            ->get();
+        return view('halaman.data_pemesanan_perjalanan', compact('pemesanan', 'perjalanan'));
     }
 }

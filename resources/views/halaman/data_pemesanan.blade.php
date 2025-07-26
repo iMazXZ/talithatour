@@ -2,44 +2,34 @@
 
 @section('konten')
 <div class="title">
-  <h3>Pemesanan Paket Haji & Umroh</h3>
+  <h3>Daftar Perjalanan Paket Haji & Umroh</h3>
 </div>
 
 <div class="container-fluid">
-  <div class="card">
+  @foreach ($perjalanan as $data)
+  <div class="card mb-3">
     <div class="card-body">
-      <table class="table">
-        <tr>
-          <th>No</th>
-          <th>Tanggal Pemesanan</th>
-          <th>Paket</th>
-          <th>Nama</th>
-          <th>No Urut</th>
-          <th>Status Pembayaran</th>
-          <th>Aksi</th>
-        </tr>
-        @foreach ($pemesanan as $no=>$data)
-        <tr>
-          <td>{{$no+1}}</td>
-          <td>{{date('d/m/Y', strtotime($data->created_at))}}</td>
-          <td>
-            {{$data->perjalanan->paket->judul}} <br>
-            {{date('d/m/Y', strtotime($data->perjalanan->tanggal_keberangkatan))}}<br>
-            Rp{{ number_format($data->perjalanan->harga, 0, '.', '.') }}
-          </td>
-          <td>{{$data->nama_lengkap}}</td>
-          <td>{{$data->nomor_urut}}</td>
-          <td>{{$data->status_pembayaran}}</td>
-          <td>
-          @if (Auth::user()->level=='admin')
-            <a href="/pemesanan/{{$data->id}}/detail" class="btn btn-sm btn-primary">detail</a>
-          @endif
-            
-          </td>
-        </tr>
-        @endforeach
-      </table>
+      <div class="d-flex">
+        <div>
+          <h5 class="card-title">{{ $data->paket->judul }}</h5>
+          <p class="card-text">
+            Tanggal Keberangkatan: {{ date('d/m/Y', strtotime($data->tanggal_keberangkatan)) }} 
+            |
+            Harga: Rp{{ number_format($data->harga, 0, '.', '.') }}
+          </p>
+          <p class="card-text">
+            Kuota Tersedia: {{ $data->jamaah()->count() }}/{{ $data->kuota_jamaah }} 
+            |
+            Jumlah Pemesanan: {{ $data->pemesanan()->count() }}
+          </p>
+        </div>
+        <div class="ms-auto">
+          <a href="/data-pemesanan/{{ $data->id }}/perjalanan" class="btn btn-primary">Lihat Detail</a>
+        </div>
+      </div>
     </div>
   </div>
+  @endforeach
 </div>
+
 @endsection
